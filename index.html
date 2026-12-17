@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suncoast 100: Southwest Florida Bucket List Quest</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            gulf: '#00A8B5',
+            sand: '#F7E7CE',
+            coral: '#FF6F61',
+            mangrove: '#1E824C',
+            aqua: '#4ECDC4',
+            cream: '#FFFDF7',
+            marigold: '#FFB347',
+            flamingo: '#E85D75',
+            tangerine: '#F07B3F',
+            gold: '#E59500',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth 3D Card Flip Animation for Surprise Me Mode */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    /* Subtle coastal scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7E7CE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00A8B5;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans min-h-screen flex flex-col selection:bg-aqua/40">
+
+  <!-- Coastal Wave Header Banner -->
+  <header class="relative bg-gradient-to-br from-[#007F91] via-gulf to-aqua text-white overflow-hidden shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold tracking-wider uppercase mb-3">
+            🌴 Naples • Bonita Springs • Fort Myers • Sanibel & Captiva
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight drop-shadow-sm">
+            Suncoast 100
+          </h1>
+          <p class="mt-1 text-white/90 text-sm sm:text-base font-medium">
+        <!-- Action Buttons: Sync, Export & Reset -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="openSyncBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 font-semibold text-sm transition active:scale-95">
+            <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span id="syncBtnLabel">Sync Settings</span>
+          </button>
+          <button id="exportCsvBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#007F91] font-semibold text-sm shadow-sm hover:bg-sand transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+            Export CSV
+          </button>
+          <button id="resetProgressBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-coral text-white border border-white/30 font-semibold text-sm transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative SVG Wave -->
+    <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none">
+      <svg class="w-full h-8 sm:h-10" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="#FFFDF7">
+        <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-4 pb-16 space-y-8 flex-1">
+
+    <!-- PROGRESS DASHBOARD -->
+    <section class="bg-white rounded-3xl shadow-sm border border-sand p-5 sm:p-7 space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 items-center">
+        <!-- Total Completed -->
+        <div class="bg-cream rounded-2xl p-4 border border-sand/80">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Completed</span>
+            <span id="statPercent" class="text-xs font-extrabold text-gulf">0%</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="statCompleted" class="text-3xl font-extrabold text-slate-800">0</span>
+            <span class="text-sm font-semibold text-slate-400">/ 100</span>
+          </div>
+          <div class="mt-3 w-full h-2.5 bg-sand/70 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-gulf to-aqua rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Coastal Points -->
+        <div class="bg-cream rounded-2xl p-4 border border-sand/80">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Coastal Points</span>
+            <span class="text-xs font-bold text-tangerine">✨ Quest Score</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="statPoints" class="text-3xl font-extrabold text-slate-800">0</span>
+            <span id="statMaxPoints" class="text-sm font-semibold text-slate-400">/ 1,825 pts</span>
+          </div>
+          <p id="statNextRank" class="mt-2.5 text-xs text-slate-500 font-medium">200 pts to Sandbar Explorer</p>
+        </div>
+
+        <!-- Explorer Rank -->
+        <div class="bg-gradient-to-br from-sand/50 to-marigold/20 rounded-2xl p-4 border border-marigold/40 flex items-center gap-3.5">
+          <div id="rankEmoji" class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">
+            🐚
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Explorer Rank</span>
+            <div id="statRank" class="text-lg font-extrabold text-slate-800 leading-tight">Beachcomber Rookie</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Chips by Deck & City -->
+      <div class="space-y-2.5 pt-2 border-t border-sand/60">
+        <div class="flex flex-wrap items-center gap-2" id="deckChips">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Decks:</span>
+          <!-- Populated by JS -->
+        </div>
+        <div class="flex flex-wrap items-center gap-2" id="cityChips">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Cities:</span>
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE TABS -->
+    <div class="flex items-center justify-center gap-2 p-1.5 bg-sand/50 rounded-2xl max-w-md mx-auto">
+      <button id="tabSurprise" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition shadow-sm bg-white text-gulf">
+        🎲 Surprise Me Mode
+      </button>
+      <button id="tabBrowse" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900">
+        📋 Browse & Checklist
+      </button>
+    </div>
+
+    <!-- SURPRISE ME / REVEAL A CARD GAME MODE -->
+    <section id="surpriseSection" class="max-w-2xl mx-auto space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-sand p-5 sm:p-6">
+        <h2 class="text-lg font-extrabold text-slate-800 text-center mb-4">Pick Your Vibe & Spin the Deck</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <div>
+            <label for="gameDeckSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Mood Deck</label>
+            <select id="gameDeckSelect" class="w-full rounded-xl border border-sand bg-cream px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gulf">
+              <option value="All">Any Mood</option>
+              <option value="Sun & Salt">Sun & Salt</option>
+              <option value="Wild & Thrill">Wild & Thrill</option>
+              <option value="Culture & Curious">Culture & Curious</option>
+              <option value="Bites & Sips">Bites & Sips</option>
+              <option value="Zen & Golden Hour">Zen & Golden Hour</option>
+            </select>
+          </div>
+          <div>
+            <label for="gameCitySelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">City Area</label>
+            <select id="gameCitySelect" class="w-full rounded-xl border border-sand bg-cream px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gulf">
+              <option value="All">Any City</option>
+              <option value="Naples">Naples</option>
+              <option value="Bonita Springs">Bonita Springs</option>
+              <option value="Fort Myers">Fort Myers</option>
+              <option value="Sanibel & Captiva">Sanibel & Captiva</option>
+            </select>
+          </div>
+          <div>
+            <label for="gamePriceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Max Budget</label>
+            <select id="gamePriceSelect" class="w-full rounded-xl border border-sand bg-cream px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gulf">
+              <option value="200">Under $200</option>
+              <option value="75">Under $75</option>
+              <option value="25">Under $25</option>
+              <option value="0">Free ($0)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="revealBtn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-coral to-tangerine text-white font-extrabold text-base sm:text-lg shadow-md hover:shadow-lg hover:brightness-105 transition active:scale-[0.98] flex items-center justify-center gap-2">
+          ✨ Reveal Next Activity
+        </button>
+        <p id="poolCountText" class="text-center text-xs font-semibold text-slate-400 mt-2.5"></p>
+      </div>
+
+      <!-- 3D Flip Reveal Container -->
+      <div class="perspective-1000 min-h-[290px]">
+        <div id="flipCardInner" class="flip-card-inner">
+          <!-- Front (Face Down) -->
+          <div id="cardFront" class="flip-card-front bg-gradient-to-br from-gulf via-[#0093A1] to-mangrove rounded-3xl p-8 text-white shadow-lg flex flex-col items-center justify-center text-center min-h-[290px] border-4 border-white">
+            <div class="text-5xl mb-3">🌊</div>
+            <h3 class="font-display text-2xl font-bold mb-1">Ready for Your Next Adventure?</h3>
+            <p class="text-white/85 text-sm max-w-sm">Choose your mood, city, and budget above, then tap <strong>Reveal Next Activity</strong> to flip a card!</p>
+          </div>
+          <!-- Back (Revealed Activity) -->
+          <div id="cardBack" class="flip-card-back hidden bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sand min-h-[290px] flex flex-col justify-between">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BROWSE & CHECKLIST VIEW -->
+    <section id="browseSection" class="hidden space-y-5">
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-sand p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <input id="searchInput" type="text" placeholder="Search activities, parks, restaurants..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-sand bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-gulf" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="filterDeck" class="rounded-xl border border-sand bg-cream px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gulf">
+            <option value="All">All Decks</option>
+            <option value="Sun & Salt">Sun & Salt</option>
+            <option value="Wild & Thrill">Wild & Thrill</option>
+            <option value="Culture & Curious">Culture & Curious</option>
+            <option value="Bites & Sips">Bites & Sips</option>
+            <option value="Zen & Golden Hour">Zen & Golden Hour</option>
+          </select>
+          <select id="filterCity" class="rounded-xl border border-sand bg-cream px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gulf">
+            <option value="All">All Cities</option>
+            <option value="Naples">Naples</option>
+            <option value="Bonita Springs">Bonita Springs</option>
+            <option value="Fort Myers">Fort Myers</option>
+            <option value="Sanibel & Captiva">Sanibel & Captiva</option>
+          </select>
+          <select id="filterStatus" class="rounded-xl border border-sand bg-cream px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gulf">
+            <option value="All">All Statuses</option>
+            <option value="todo">To Do</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between px-1">
+        <p id="browseCount" class="text-sm font-semibold text-slate-500">Showing 100 of 100 activities</p>
+      </div>
+
+      <!-- Card Grid -->
+      <div id="activityGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DETAIL MODAL (Notes, Rating, Date) -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl border border-sand max-w-lg w-full overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+      <div id="modalHeaderBar" class="h-2.5 w-full bg-gulf"></div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <div id="modalBadges" class="flex flex-wrap items-center gap-1.5"></div>
+            <h3 id="modalTitle" class="text-xl font-extrabold text-slate-800 leading-snug"></h3>
+          </div>
+          <button id="closeModalBtn" class="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold bg-cream rounded-xl p-3 border border-sand">
+          <span id="modalPrice" class="text-slate-700"></span>
+          <span id="modalPoints" class="text-tangerine"></span>
+        </div>
+
+        <label class="flex items-center gap-3 p-3 rounded-xl border border-sand bg-cream/60 cursor-pointer hover:bg-sand/30 transition">
+          <input id="modalDoneCheck" type="checkbox" class="w-5 h-5 accent-mangrove rounded shrink-0" />
+          <span class="font-bold text-slate-800 text-sm">Mark as Completed</span>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modalDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Completion Date</label>
+            <input id="modalDate" type="date" class="w-full rounded-xl border border-sand bg-cream px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gulf" />
+          </div>
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Your Rating</span>
+            <div id="modalStars" class="flex items-center gap-1 pt-0.5"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="modalNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Memory Notes</label>
+          <textarea id="modalNotes" rows="3" placeholder="What did you love? Any tips for next time?" class="w-full rounded-xl border border-sand bg-cream px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gulf resize-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-sand/60">
+          <button id="cancelModalBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cancel</button>
+          <button id="saveModalBtn" class="px-5 py-2 rounded-xl text-sm font-bold bg-gulf text-white hover:bg-[#008C99] shadow-sm transition active:scale-95">Save Memory</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYNC SETTINGS MODAL (Google Sheets Apps Script) -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl border border-sand max-w-lg w-full overflow-hidden">
+      <div class="h-2.5 bg-gradient-to-r from-gulf via-aqua to-mangrove w-full"></div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gulf/10 text-gulf text-xs font-extrabold mb-1">☁️ Cloud Sync</span>
+            <h3 class="text-xl font-extrabold text-slate-800">Google Sheet Sync Settings</h3>
+          </div>
+          <button id="closeSyncModalBtn" class="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Paste your deployed <strong>Google Apps Script Web App URL</strong> below to keep your iPhone, iPad, and husband's phone automatically synced with your <em>SWFL 100-Activity Coastal Bucket List</em> Google Sheet. Changes always save locally first when offline.
+        </p>
+
+        <div>
+          <label for="appsScriptUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Apps Script Web App URL</label>
+          <input id="appsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-sand bg-cream px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gulf" />
+        </div>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-sand bg-cream/60 cursor-pointer hover:bg-sand/30 transition">
+          <div>
+            <span class="font-bold text-slate-800 text-sm block">Automatic Background Sync</span>
+            <span class="text-xs text-slate-500">Push updates to your Google Sheet whenever you check off an activity</span>
+          </div>
+          <input id="autoSyncToggle" type="checkbox" class="w-5 h-5 accent-gulf rounded shrink-0" />
+        </label>
+
+        <div id="syncStatusBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600">
+          Status: Offline / Local storage only
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button id="pullSheetBtn" class="py-2.5 px-4 rounded-xl bg-sand text-slate-800 font-bold text-sm hover:bg-marigold/40 transition active:scale-95">
+            ⬇️ Pull from Sheet
+          </button>
+          <button id="pushSheetBtn" class="py-2.5 px-4 rounded-xl bg-mangrove text-white font-bold text-sm hover:brightness-110 transition active:scale-95">
+            ⬆️ Sync Now (Push)
+          </button>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-sand/60">
+          <button id="clearSyncUrlBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-coral hover:bg-coral/10 transition">Disconnect</button>
+          <button id="saveSyncSettingsBtn" class="px-5 py-2 rounded-xl text-sm font-bold bg-gulf text-white hover:bg-[#008C99] shadow-sm transition active:scale-95">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM RESET MODAL (No browser confirm()) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl border border-sand max-w-sm w-full p-6 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-coral/15 text-coral flex items-center justify-center text-2xl">⚠️</div>
+      <h3 class="text-xl font-extrabold text-slate-800">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600">This will clear all checked-off activities, dates, ratings, and memory notes from your browser. Consider exporting a CSV backup first!</p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="cancelResetBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cancel</button>
+        <button id="confirmResetBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-coral text-white hover:bg-[#e55a4c] transition active:scale-95">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-slate-800 text-white text-sm font-semibold shadow-xl items-center gap-2"></div>
+
+  <footer class="text-center py-6 text-xs text-slate-400 font-medium">
+    Suncoast 100 • Built for your Southwest Florida coastal adventures 🌴
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DECK METADATA & ALL 100 ACTIVITIES
+    // =========================================================================
+    const DECK_META = {
+      'Sun & Salt': { color: '#00A8B5', bg: 'bg-[#00A8B5]/10', text: 'text-[#007F91]', emoji: '🏖️' },
+      'Wild & Thrill': { color: '#1E824C', bg: 'bg-[#1E824C]/10', text: 'text-[#1E824C]', emoji: 'KAYAK'.length ? '🦎' : '' },
+      'Culture & Curious': { color: '#E85D75', bg: 'bg-[#E85D75]/10', text: 'text-[#C83E56]', emoji: '🎨' },
+      'Bites & Sips': { color: '#F07B3F', bg: 'bg-[#F07B3F]/10', text: 'text-[#C95A20]', emoji: '🍤' },
+      'Zen & Golden Hour': { color: '#E59500', bg: 'bg-[#E59500]/15', text: 'text-[#B37400]', emoji: '🌅' }
+    };
+
+    const ACTIVITIES = [
+      // DECK 1: Sun & Salt
+      { id: 1, deck: 'Sun & Salt', city: 'Naples', title: 'Sunset Stroll at Naples Beach & Pier', price: 'Free ($0–$10 parking)', minCost: 0, points: 10, desc: 'Walk the powdery white sand by the historic pier landmark and watch for the elusive Gulf green flash at dusk.' },
+      { id: 2, deck: 'Sun & Salt', city: 'Naples', title: 'Mangrove Tram Ride to Clam Pass Park', price: '$0–$10', minCost: 0, points: 15, desc: 'Ride the open-air boardwalk tram through a lush mangrove tunnel to a quiet, sheltered Gulf beach.' },
+      { id: 3, deck: 'Sun & Salt', city: 'Naples', title: 'Barrier Island Day at Delnor-Wiggins Pass', price: '$2–$6/vehicle', minCost: 2, points: 15, desc: 'Swim, snorkel, and spot dolphins where Wiggins Pass meets the clear turquoise waters of North Naples.' },
+      { id: 4, deck: 'Sun & Salt', city: 'Naples', title: 'Beach Volleyball & Picnic at Lowdermilk Park', price: '$0–$15', minCost: 0, points: 10, desc: 'Play sand volleyball, relax under shaded gazebos, and grab beachside bites at this classic family-friendly park.' },
+      { id: 5, deck: 'Sun & Salt', city: 'Naples', title: 'Boat-Only Escape to Keewaydin Island', price: '$45–$95', minCost: 45, points: 25, desc: 'Take the Hemingway Water Shuttle to an unbridged barrier island for shelling and floating burger-boat lunches.' },
+      { id: 6, deck: 'Sun & Salt', city: 'Naples', title: 'Vanderbilt Beach Morning Swim & Coastal Walk', price: '$0–$10 parking', minCost: 0, points: 10, desc: 'Arrive early for calm morning waves along Vanderbilt Beach followed by a breezy coastal walk.' },
+      { id: 7, deck: 'Sun & Salt', city: 'Naples', title: 'Marco Island Sand Dollar Shelling Cruise', price: '$70–$110', minCost: 70, points: 25, desc: 'Cruise south from Naples to uninhabited sandbars teeming with sand dollars, sea stars, and bottlenose dolphins.' },
+      { id: 8, deck: 'Sun & Salt', city: 'Bonita Springs', title: 'Gopher Tortoise & Beach Walk at Barefoot Beach', price: '$0–$10', minCost: 0, points: 15, desc: "Explore one of Florida's last undeveloped barrier islands, spotting gopher tortoises along the coastal hammock trail." },
+      { id: 9, deck: 'Sun & Salt', city: 'Bonita Springs', title: 'Shelling & Gulf Dip at Bonita Beach Park', price: '$2/hr parking', minCost: 2, points: 10, desc: 'Comb the shoreline of Little Hickory Island for colorful shells and enjoy a casual seaside picnic.' },
+      { id: 10, deck: 'Sun & Salt', city: 'Bonita Springs', title: 'Off-Leash Splash at Bonita Beach Dog Park', price: 'Free ($0)', minCost: 0, points: 10, desc: "Let pups splash in the shallow mangrove-lined bay waters at Lee County's beloved coastal dog beach." },
+      { id: 11, deck: 'Sun & Salt', city: 'Bonita Springs', title: 'Quiet Shoreline Morning at Little Hickory Island', price: '$2/hr parking', minCost: 2, points: 15, desc: 'Escape crowds on this tucked-away stretch of white sand known for frequent dolphin sightings near shore.' },
+      { id: 12, deck: 'Sun & Salt', city: 'Fort Myers', title: 'Barrier Island Shelling at Lovers Key State Park', price: '$2–$8/vehicle', minCost: 2, points: 15, desc: 'Cross scenic boardwalks over tidal lagoons to two miles of natural beach prized for shelling and coastal solitude.' },
+      { id: 13, deck: 'Sun & Salt', city: 'Fort Myers', title: 'North Tip Views at Bowditch Point Park', price: '$2/hr parking', minCost: 2, points: 15, desc: 'Walk the nature trails at the northern tip of Estero Island for panoramic views of San Carlos Bay.' },
+      { id: 14, deck: 'Sun & Salt', city: 'Sanibel & Captiva', title: 'Sanibel Lighthouse Beach Low-Tide Shelling', price: '$5/hr parking', minCost: 5, points: 20, desc: 'Hunt for junonia and lightning whelk shells beside the historic 1884 cast-iron Sanibel Island Lighthouse.' },
+      { id: 15, deck: 'Sun & Salt', city: 'Sanibel & Captiva', title: 'Deserted Island Day Trip to Cayo Costa State Park', price: '$55–$90', minCost: 55, points: 30, desc: 'Ferry across Pine Island Sound to nine miles of untouched beaches, pine forests, and world-class shelling.' },
+      { id: 16, deck: 'Sun & Salt', city: 'Sanibel & Captiva', title: "Secluded Sand & Picnic at Bowman's Beach", price: '$5/hr parking', minCost: 5, points: 15, desc: "Cross a footbridge over a peaceful bayou to Sanibel's most natural, uncommercialized stretch of sand." },
+      { id: 17, deck: 'Sun & Salt', city: 'Sanibel & Captiva', title: 'Jetty Fishing & Shelling at Turner Beach', price: '$5/hr parking', minCost: 5, points: 20, desc: 'Watch swift currents swirl through Blind Pass between Sanibel and Captiva while hunting rare shells.' },
+      { id: 18, deck: 'Sun & Salt', city: 'Fort Myers', title: 'Lynn Hall Memorial Park Beach & Pier Afternoon', price: '$2–$5/hr', minCost: 2, points: 10, desc: 'Soak up classic Fort Myers Beach energy near Times Square with soft sand, pier views, and beach shops.' },
+      { id: 19, deck: 'Sun & Salt', city: 'Fort Myers', title: '400-Foot Parasailing Flight over Fort Myers Beach', price: '$95–$125', minCost: 95, points: 30, desc: "Soar high above the Gulf coastline for bird's-eye views of Estero Island, dolphins, and emerald shoals." },
+      { id: 20, deck: 'Sun & Salt', city: 'Bonita Springs', title: 'Jet Ski or Parasail Launch from Bonita Beach', price: '$90–$160', minCost: 90, points: 30, desc: 'Ride the waves along Little Hickory Island or take flight over Estero Bay with local watersports outfitters.' },
+
+      // DECK 2: Wild & Thrill
+      { id: 21, deck: 'Wild & Thrill', city: 'Naples', title: '2.25-Mile Boardwalk at Corkscrew Swamp Sanctuary', price: '$17/adult', minCost: 17, points: 20, desc: "Walk through North America's largest remaining old-growth bald cypress forest in search of otters and painted buntings." },
+      { id: 22, deck: 'Wild & Thrill', city: 'Naples', title: 'Alligator & Heron Spotting at Bird Rookery Swamp', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Hike or bike a flat 12-mile shaded tram trail through a bustling cypress swamp alive with wading birds.' },
+      { id: 23, deck: 'Wild & Thrill', city: 'Naples', title: 'Ten Thousand Islands Guided Kayak Eco-Tour', price: '$65–$95', minCost: 65, points: 25, desc: "Paddle narrow mangrove tunnels and tidal creeks in Florida's coastal wilderness alongside dolphins and manatees." },
+      { id: 24, deck: 'Wild & Thrill', city: 'Naples', title: 'Everglades Airboat Safari near Everglades City', price: '$45–$75', minCost: 45, points: 25, desc: 'Skim across sawgrass prairies and mangrove backwaters on a high-energy captain-narrated airboat ride.' },
+      { id: 25, deck: 'Wild & Thrill', city: 'Naples', title: 'Mangrove Tunnel Paddling at Rookery Bay Reserve', price: '$55–$85', minCost: 55, points: 25, desc: 'Explore 110,000 acres of protected coastal estuary by kayak or visit the interactive environmental learning center.' },
+      { id: 26, deck: 'Wild & Thrill', city: 'Naples', title: 'Collier-Seminole State Park Blackwater Canoeing', price: '$5/car + $25 rental', minCost: 30, points: 20, desc: 'Paddle the scenic Blackwater River through royal palm hammocks and mangrove swamps.' },
+      { id: 27, deck: 'Wild & Thrill', city: 'Naples', title: 'Safari Expedition at Naples Zoo at Caribbean Gardens', price: '$25–$30', minCost: 25, points: 20, desc: 'Feed giraffes, take a catamaran cruise past primate islands, and tour historic 1919 tropical gardens.' },
+      { id: 28, deck: 'Wild & Thrill', city: 'Naples', title: 'Hydro-Biking on Naples Bay', price: '$45–$65', minCost: 45, points: 25, desc: 'Pedal across the water on a buoyant hydro-bike for a fun, splash-free workout past waterfront mansions.' },
+      { id: 29, deck: 'Wild & Thrill', city: 'Bonita Springs', title: 'Clear-Bottom Kayak Tour in Bonita Springs', price: '$65–$90', minCost: 65, points: 25, desc: 'Peer directly through a transparent kayak hull at rays, starfish, and manatees in Estero Bay.' },
+      { id: 30, deck: 'Wild & Thrill', city: 'Bonita Springs', title: 'Imperial River Kayak & Paddleboard Run', price: '$35–$55', minCost: 35, points: 20, desc: 'Launch from downtown Bonita Springs and paddle under shady oaks toward the estuarine waters of Estero Bay.' },
+      { id: 31, deck: 'Wild & Thrill', city: 'Bonita Springs', title: '18-Hole Round at Bonita Disc Golf Course', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Toss discs around a scenic seven-acre lake with both amateur and pro tee pads in Bonita Springs.' },
+      { id: 32, deck: 'Wild & Thrill', city: 'Bonita Springs', title: 'Gator Feeding & Waterfall Mini-Golf at Congo River', price: '$15–$20', minCost: 15, points: 15, desc: 'Putt through caves and tropical waterfalls in Estero, then feed live baby alligators on-site.' },
+      { id: 33, deck: 'Wild & Thrill', city: 'Bonita Springs', title: 'CREW Flint Pen Strand Trail Hike', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Trek through pine flatwoods, marshes, and cypress domes in this vast watershed preserve.' },
+      { id: 34, deck: 'Wild & Thrill', city: 'Fort Myers', title: 'Winter Manatee Viewing at Manatee Park', price: '$2/hr parking', minCost: 2, points: 15, desc: 'Watch wild West Indian manatees gather in warm canal waters (best Nov–Mar) or rent a kayak to paddle nearby.' },
+      { id: 35, deck: 'Wild & Thrill', city: 'Fort Myers', title: 'Six Mile Cypress Slough Preserve Boardwalk', price: '$1/hr parking', minCost: 1, points: 15, desc: 'Stroll a 1.2-mile elevated boardwalk over wetland lakes teeming with turtles, egrets, and alligators.' },
+      { id: 36, deck: 'Wild & Thrill', city: 'Sanibel & Captiva', title: "Wildlife Drive & Kayak at J.N. 'Ding' Darling Refuge", price: '$10/vehicle', minCost: 10, points: 20, desc: "Spot roseate spoonbills and ospreys along Sanibel's famous four-mile wildlife drive or mangrove kayak trail." },
+      { id: 37, deck: 'Wild & Thrill', city: 'Sanibel & Captiva', title: '25-Mile Island Bike Loop on Sanibel', price: '$20–$35/day', minCost: 20, points: 20, desc: "Rent a beach cruiser and ride Sanibel's flat, paved shared-use paths from Periwinkle Way to the beach." },
+      { id: 38, deck: 'Wild & Thrill', city: 'Fort Myers', title: 'Great Calusa Blueway Paddling Trail Segment', price: '$0–$45', minCost: 0, points: 25, desc: 'Follow marked paddling routes through Estero Bay and Pine Island Sound along ancient Calusa waterways.' },
+      { id: 39, deck: 'Wild & Thrill', city: 'Fort Myers', title: 'Fort Myers Beach Dolphin & Manatee Boat Tour', price: '$65–$80', minCost: 65, points: 25, desc: 'Cruise calm back-bay waters with a naturalist guide to spot playful dolphin pods and coastal birds.' },
+      { id: 40, deck: 'Wild & Thrill', city: 'Fort Myers', title: 'Matanzas Pass Preserve Canopy & Mangrove Walk', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Explore 60 acres of maritime oak hammock and mangrove boardwalk right in the heart of Fort Myers Beach.' },
+
+      // DECK 3: Culture & Curious
+      { id: 41, deck: 'Culture & Curious', city: 'Naples', title: 'Rare Race Cars at The Revs Institute', price: '$20–$25', minCost: 20, points: 25, desc: 'Admire over 100 operational, historically significant automobiles without velvet ropes in four curated galleries.' },
+      { id: 42, deck: 'Culture & Curious', city: 'Naples', title: 'The Baker Museum & Chihuly Glass at Artis-Naples', price: '$0–$15', minCost: 0, points: 20, desc: 'View modern art exhibitions and a dazzling Dale Chihuly glass sculpture, or visit on a free community day.' },
+      { id: 43, deck: 'Culture & Curious', city: 'Naples', title: '1895 History Tour at Historic Palm Cottage', price: '$13–$15', minCost: 13, points: 15, desc: "Step inside Naples' oldest surviving house, built of tabby mortar, and tour the surrounding Norris Gardens." },
+      { id: 44, deck: 'Culture & Curious', city: 'Naples', title: 'Collier Museum at Government Center & Seminole Village', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Explore Calusa artifacts, a replica Seminole village, an authentic swamp buggy, and a 1926 cottage.' },
+      { id: 45, deck: 'Culture & Curious', city: 'Naples', title: 'Naples Depot Museum & Saturday Mini-Train Ride', price: 'Free ($0–$5)', minCost: 0, points: 15, desc: 'Tour the restored 1927 Seaboard Air Line railway station and ride the outdoor miniature train on Saturdays.' },
+      { id: 46, deck: 'Culture & Curious', city: 'Naples', title: 'Live Comedy or Play with The Naples Players', price: '$25–$55', minCost: 25, points: 20, desc: 'Catch a mainstage musical, play, or improv comedy night at Sugden Community Theatre on Fifth Avenue South.' },
+      { id: 47, deck: 'Culture & Curious', city: 'Naples', title: 'Narrated Naples Trolley Sightseeing Tour', price: '$40–$50', minCost: 40, points: 20, desc: "Hop on and off a vintage-style trolley to hear stories of Naples' founding pioneers and historic districts." },
+      { id: 48, deck: 'Culture & Curious', city: 'Naples', title: 'Quirky Roadside Stop at Skunk Ape Headquarters', price: 'Free ($0–$10)', minCost: 0, points: 15, desc: 'Browse Bigfoot-of-the-Everglades lore, giant reptiles, and kitschy Florida souvenirs in Ochopee.' },
+      { id: 49, deck: 'Culture & Curious', city: 'Naples', title: '19th-Century Homestead at Immokalee Pioneer Museum', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Tour 15 preserved buildings across a 13-acre historic cattle ranch and citrus grove.' },
+      { id: 50, deck: 'Culture & Curious', city: 'Bonita Springs', title: 'Rescued Birds & Old-Florida Charm at Wonder Gardens', price: '$12–$15', minCost: 12, points: 20, desc: 'Feed flamingos, meet rescued reptiles, and wander historic 1936 botanical grounds in downtown Bonita Springs.' },
+      { id: 51, deck: 'Culture & Curious', city: 'Bonita Springs', title: 'Utopian History at Koreshan State Historic Site', price: '$5/vehicle', minCost: 5, points: 20, desc: 'Tour 11 preserved late-1800s buildings where a visionary communal society settled along the Estero River.' },
+      { id: 52, deck: 'Culture & Curious', city: 'Bonita Springs', title: 'Boat-Only Trip to Mound Key Archaeological State Park', price: '$45–$85', minCost: 45, points: 30, desc: 'Paddle or boat to the ancient ceremonial island capital of the Calusa people rising 30 feet above Estero Bay.' },
+      { id: 53, deck: 'Culture & Curious', city: 'Bonita Springs', title: 'Imperial River Artist Cottages & Art Night', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Browse handmade jewelry, paintings, and pottery inside restored fishing bungalows in Riverside Park.' },
+      { id: 54, deck: 'Culture & Curious', city: 'Bonita Springs', title: 'Gallery Stroll or Show at Arts Bonita', price: '$0–$45', minCost: 0, points: 20, desc: "Explore visual art exhibitions or catch live blues, jazz, and theater at Bonita Springs' dual arts centers." },
+      { id: 55, deck: 'Culture & Curious', city: 'Bonita Springs', title: '1926 Liles Hotel at Bonita Springs Historical Society', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Discover local pioneer photos and artifacts inside the restored 1926 Liles Hotel at Riverside Park.' },
+      { id: 56, deck: 'Culture & Curious', city: 'Fort Myers', title: 'Edison & Ford Winter Estates Laboratories & Gardens', price: '$25–$30', minCost: 25, points: 25, desc: "Tour Thomas Edison and Henry Ford's neighboring winter homes, botanic lab, and giant banyan tree." },
+      { id: 57, deck: 'Culture & Curious', city: 'Sanibel & Captiva', title: 'Live Mollusks & Giant Octopus at Bailey-Matthews Shell Museum', price: '$18–$28', minCost: 18, points: 20, desc: 'Meet a Giant Pacific Octopus, explore touch pools, and marvel at record-breaking shells on Sanibel.' },
+      { id: 58, deck: 'Culture & Curious', city: 'Fort Myers', title: 'Calusa Shell Mound Tour at Mound House', price: '$10–$15', minCost: 10, points: 20, desc: 'Step beneath a 2,000-year-old Calusa shell mound in Fort Myers Beach to view exposed archaeological layers.' },
+      { id: 59, deck: 'Culture & Curious', city: 'Fort Myers', title: 'Star Show & Aviary at Calusa Nature Center & Planetarium', price: '$10–$15', minCost: 10, points: 20, desc: 'Catch a full-dome planetarium show, visit rescued raptors, and walk three nature trails in Fort Myers.' },
+      { id: 60, deck: 'Culture & Curious', city: 'Fort Myers', title: 'IMAG History & Science Center Touch Tanks', price: '$16–$20', minCost: 16, points: 15, desc: 'Touch stingrays, view 3D films, and explore hands-on Southwest Florida science and history exhibits.' },
+
+      // DECK 4: Bites & Sips
+      { id: 61, deck: 'Bites & Sips', city: 'Naples', title: 'Fresh Stone Crab Claws at Tin City Waterfront', price: '$35–$85', minCost: 35, points: 20, desc: 'Dine on locally harvested Florida stone crabs overlooking the Gordon River inside rustic Tin City.' },
+      { id: 62, deck: 'Bites & Sips', city: 'Naples', title: 'Saturday Stroll at Third Street South Farmers Market', price: '$5–$30', minCost: 5, points: 15, desc: 'Sample artisan pastries, local honey, fresh citrus, and live music in Old Naples every Saturday morning.' },
+      { id: 63, deck: 'Bites & Sips', city: 'Naples', title: 'Laminated Pistachio Croissants at Three Sixteen Cafe', price: '$8–$20', minCost: 8, points: 15, desc: 'Start the morning in North Naples with house-laminated croissants and specialty cortados.' },
+      { id: 64, deck: 'Bites & Sips', city: 'Naples', title: "Old-Florida Grouper Sandwich at Buzz's Lighthouse", price: '$18–$35', minCost: 18, points: 15, desc: 'Pull up to this laid-back waterfront institution near Vanderbilt Beach for cold drinks and fresh seafood.' },
+      { id: 65, deck: 'Bites & Sips', city: 'Naples', title: 'Naples Craft Brewery Hop (Riptide & Bone Hook)', price: '$15–$40', minCost: 15, points: 20, desc: "Sample small-batch tropical IPAs and fruited sours across Naples' local taprooms and backyard patios." },
+      { id: 66, deck: 'Bites & Sips', city: 'Naples', title: 'Kilwins Ice Cream & Vintage Car Watching on 5th Ave', price: '$7–$15', minCost: 7, points: 10, desc: 'Grab a waffle cone on Fifth Avenue South and stroll past sidewalk cafes, galleries, and exotic cars.' },
+      { id: 67, deck: 'Bites & Sips', city: 'Naples', title: 'Tasting Flight at The Naples Winery in Tin City', price: '$10–$25', minCost: 10, points: 15, desc: 'Taste handcrafted Florida fruit and grape wines—from mango to key lime—bottled locally in Southwest Florida.' },
+      { id: 68, deck: 'Bites & Sips', city: 'Naples', title: 'Historic Everglades Rod & Gun Club Porch Lunch', price: '$25–$55', minCost: 25, points: 25, desc: 'Dine on fresh Everglades catch at the century-old landmark that once hosted U.S. presidents and Ernest Hemingway.' },
+      { id: 69, deck: 'Bites & Sips', city: 'Bonita Springs', title: 'Organic Farm-to-Table Lunch at Harvest & Wisdom', price: '$25–$55', minCost: 25, points: 20, desc: 'Savor garden-harvested dishes inside historic Shangri-La Springs in downtown Bonita Springs.' },
+      { id: 70, deck: 'Bites & Sips', city: 'Bonita Springs', title: "U-Pick Strawberries & Sunflowers at Farmer Mike's", price: '$10–$30', minCost: 10, points: 20, desc: 'Pick ripe strawberries, tomatoes, or blooms straight from the fields in Bonita Springs.' },
+      { id: 71, deck: 'Bites & Sips', city: 'Bonita Springs', title: 'Promenade at Bonita Bay Saturday Farmers Market & Gelato', price: '$10–$35', minCost: 10, points: 15, desc: 'Browse open-air Mediterranean walkways, sample local market treats, and dine al fresco.' },
+      { id: 72, deck: 'Bites & Sips', city: 'Bonita Springs', title: "Vintage Car Burgers at Ford's Garage in Estero", price: '$20–$40', minCost: 20, points: 15, desc: 'Enjoy gourmet burgers and craft beers beneath vintage Model A cars at Miromar Outlets.' },
+      { id: 73, deck: 'Bites & Sips', city: 'Bonita Springs', title: 'Waterfront Seafood & Cocktails at Tarpon Bay', price: '$35–$75', minCost: 35, points: 20, desc: 'Feast on fresh Gulf ceviche and local seafood overlooking Estero Bay at Coconut Point.' },
+      { id: 74, deck: 'Bites & Sips', city: 'Fort Myers', title: 'Dixie Way Pink Shrimp & Key Lime Pie at Dixie Fish Co.', price: '$25–$50', minCost: 25, points: 20, desc: 'Eat garlic-butter Fort Myers pink shrimp on an open-air shrimp-dock deck overlooking Matanzas Pass.' },
+      { id: 75, deck: 'Bites & Sips', city: 'Sanibel & Captiva', title: 'Cheeseburger & Dollar Bill Wall at Cabbage Key Inn', price: '$55–$95', minCost: 55, points: 30, desc: 'Cruise across Pine Island Sound to tape a signed dollar bill to the wall and dine at the historic island inn.' },
+      { id: 76, deck: 'Bites & Sips', city: 'Fort Myers', title: 'Sun Harvest Citrus Packinghouse Tour & Soft Serve', price: '$0–$12', minCost: 0, points: 15, desc: 'Sample freshly squeezed Florida orange juice and swirl-cup citrus soft serve in Fort Myers.' },
+      { id: 77, deck: 'Bites & Sips', city: 'Fort Myers', title: 'Ostego Bay Working Waterfront Shrimp Tour', price: '$15–$25', minCost: 15, points: 20, desc: "Learn how Fort Myers Beach's famous pink gold shrimp fleet harvests the Gulf on a guided dock tour." },
+      { id: 78, deck: 'Bites & Sips', city: 'Fort Myers', title: 'River District Art Walk & Rooftop Sunset Drink', price: '$15–$40', minCost: 15, points: 20, desc: "Sip a sunset cocktail above downtown Fort Myers' historic brick streets and Caloosahatchee River." },
+      { id: 79, deck: 'Bites & Sips', city: 'Sanibel & Captiva', title: 'Sanibel Island Farmers Market Sunday Feast', price: '$10–$30', minCost: 10, points: 15, desc: "Pick up fresh guacamole, stone crab, orchids, and tropical smoothies at Sanibel's seasonal Sunday market." },
+      { id: 80, deck: 'Bites & Sips', city: 'Fort Myers', title: '3-Hour Tiki Pub Sandbar Cruise off Fort Myers Beach', price: '$65–$95', minCost: 65, points: 25, desc: 'Float out to a tropical sandbar on a thatched-roof tiki boat with music, views, and coastal breezes.' },
+
+      // DECK 5: Zen & Golden Hour
+      { id: 81, deck: 'Zen & Golden Hour', city: 'Naples', title: '170-Acre Oasis at Naples Botanical Garden', price: '$25/adult', minCost: 25, points: 20, desc: 'Wander themed Brazilian, Caribbean, and Asian gardens and sip morning coffee at Fogg Cafe.' },
+      { id: 82, deck: 'Zen & Golden Hour', city: 'Naples', title: 'Sunset Beach Yoga by the Gulf', price: '$15–$25', minCost: 15, points: 15, desc: 'Unroll a mat on the warm sand for a guided sunset flow as waves lap the Naples shoreline.' },
+      { id: 83, deck: 'Zen & Golden Hour', city: 'Naples', title: 'Naples Princess Sunset Sightseeing Cruise', price: '$55–$85', minCost: 55, points: 25, desc: 'Glide past Port Royal waterfront estates and out into the Gulf on a luxury yacht at golden hour.' },
+      { id: 84, deck: 'Zen & Golden Hour', city: 'Naples', title: 'Shaded Oak Picnic & Live Music at Cambier Park', price: 'Free ($0)', minCost: 0, points: 10, desc: 'Relax under sprawling live oaks in downtown Naples or catch a free outdoor community band concert.' },
+      { id: 85, deck: 'Zen & Golden Hour', city: 'Naples', title: 'Evening Twilight Mini-Golf at Coral Cay', price: '$14–$18', minCost: 14, points: 15, desc: 'Play two lushly landscaped 18-hole mini-golf courses under twinkling evening lights near downtown Naples.' },
+      { id: 86, deck: 'Zen & Golden Hour', city: 'Naples', title: 'Venetian Village Waterfront Boardwalk Stroll', price: 'Free ($0)', minCost: 0, points: 10, desc: 'Walk the Venetian-inspired bayfront promenade at dusk watching tarpon swim beneath the dock lights.' },
+      { id: 87, deck: 'Zen & Golden Hour', city: 'Naples', title: 'Stand-Up Paddleboard Sunset Glide in Naples Bay', price: '$45–$70', minCost: 45, points: 20, desc: 'Balance on calm, glassy bay waters as the sky turns coral and gold over the mangroves.' },
+      { id: 88, deck: 'Zen & Golden Hour', city: 'Bonita Springs', title: 'Historic Mineral Springs & Grounds at Shangri-La Springs', price: '$15–$95', minCost: 15, points: 20, desc: 'Take a guided history and organic garden tour—or book a spa ritual—at this tranquil 1921 retreat.' },
+      { id: 89, deck: 'Zen & Golden Hour', city: 'Bonita Springs', title: '800-Foot Mangrove Boardwalk at Estero Bay Park', price: 'Free ($0)', minCost: 0, points: 15, desc: 'Stroll through a native butterfly garden and out along an 800-foot boardwalk to a quiet bay observation deck.' },
+      { id: 90, deck: 'Zen & Golden Hour', city: 'Bonita Springs', title: 'Sound Bath or Yoga at The Happehatchee Center', price: '$15–$35', minCost: 15, points: 20, desc: 'Recharge beside the happy river at a peaceful five-acre eco-spiritual sanctuary in Estero.' },
+      { id: 91, deck: 'Zen & Golden Hour', city: 'Bonita Springs', title: 'Riverside Park & Depot Park Evening Stroll', price: 'Free ($0)', minCost: 0, points: 10, desc: 'Cross the historic railway bridge over the Imperial River and relax under banyan trees in Old Bonita.' },
+      { id: 92, deck: 'Zen & Golden Hour', city: 'Bonita Springs', title: 'Lakeside Boardwalk Walk at Coconut Point', price: 'Free ($0)', minCost: 0, points: 10, desc: "Enjoy a breezy evening stroll around the central lake and fountains of Estero's open-air village." },
+      { id: 93, deck: 'Zen & Golden Hour', city: 'Bonita Springs', title: 'Riverwalk Park Par Course & Bocce Afternoon', price: 'Free ($0)', minCost: 0, points: 10, desc: 'Play a friendly game of bocce ball or walk the riverside fitness trail in Bonita Springs.' },
+      { id: 94, deck: 'Zen & Golden Hour', city: 'Fort Myers', title: 'Sunset Dolphin Cruise with Sanibel Lighthouse Views', price: '$48–$75', minCost: 48, points: 25, desc: 'Sail out of Fort Myers Beach at dusk to watch dolphins silhouette against the glowing Gulf horizon.' },
+      { id: 95, deck: 'Zen & Golden Hour', city: 'Sanibel & Captiva', title: 'Sanibel Moorings Botanical Garden Wednesday Tour', price: '$10–$15', minCost: 10, points: 15, desc: 'Discover six acres of rare palms, orchids, and fluttering butterflies on a guided island garden walk.' },
+      { id: 96, deck: 'Zen & Golden Hour', city: 'Fort Myers', title: 'Miniature Train & Botanical Stroll at Lakes Park', price: '$1–$10', minCost: 1, points: 15, desc: 'Ride the miniature railroad around scenic freshwater lakes, fragrance gardens, and shaded paths.' },
+      { id: 97, deck: 'Zen & Golden Hour', city: 'Sanibel & Captiva', title: 'Sunset Walk Along Captiva Beach', price: '$5/hr parking', minCost: 5, points: 15, desc: "Join locals on Captiva's soft white sand for a tranquil golden-hour salute to the Gulf sun." },
+      { id: 98, deck: 'Zen & Golden Hour', city: 'Fort Myers', title: 'Copacetic Day or Sunset Sail on San Carlos Bay', price: '$70–$95', minCost: 70, points: 25, desc: 'Unwind aboard a catamaran glide across calm emerald waters between Fort Myers Beach and Sanibel.' },
+      { id: 99, deck: 'Zen & Golden Hour', city: 'Fort Myers', title: 'Royal Palm Drive Down Historic McGregor Boulevard', price: 'Free ($0)', minCost: 0, points: 10, desc: "Cruise beneath miles of towering royal palms planted by Thomas Edison along Fort Myers' iconic avenue." },
+      { id: 100, deck: 'Zen & Golden Hour', city: 'Sanibel & Captiva', title: 'Captiva Cruises Island-Hopping Sunset Excursion', price: '$55–$90', minCost: 55, points: 25, desc: 'Celebrate completing your 100-item Southwest Florida quest with an unforgettable Pine Island Sound cruise.' }
+    ];
+
+    const MAX_POINTS = ACTIVITIES.reduce((sum, a) => sum + a.points, 0); // 1,825 pts
+    const STORAGE_KEY = 'suncoast_100_progress_v1';
+    const SYNC_SETTINGS_KEY = 'suncoast_100_sync_settings_v1';
+
+    // State: { [id]: { done: boolean, date: string, rating: number, notes: string } }
+    let progress = loadProgress();
+    let syncSettings = loadSyncSettings();
+    let currentModalId = null;
+    let currentModalRating = 0;
+    let currentRevealedId = null;
+
+    // =========================================================================
+    // 2. PERSISTENCE & SYNC HELPERS
+    // =========================================================================
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress(triggerSync = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {
+        console.warn('Could not save progress to localStorage', e);
+      }
+      if (triggerSync && syncSettings.autoSync && syncSettings.url) {
+        pushToSheet(true);
+      }
+    }
+
+    function loadSyncSettings() {
+      try {
+        const raw = localStorage.getItem(SYNC_SETTINGS_KEY);
+        return raw ? JSON.parse(raw) : { url: '', autoSync: true, lastSync: '' };
+      } catch (e) {
+        return { url: '', autoSync: true, lastSync: '' };
+      }
+    }
+
+    function saveSyncSettings() {
+      try {
+        localStorage.setItem(SYNC_SETTINGS_KEY, JSON.stringify(syncSettings));
+      } catch (e) {
+        console.warn('Could not save sync settings', e);
+      }
+      updateSyncUI();
+    }
+
+    function updateSyncUI() {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncBtnLabel');
+      const statusBox = document.getElementById('syncStatusBox');
+      if (syncSettings.url) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#4ADE80]';
+        label.textContent = 'Sheet Synced';
+        statusBox.textContent = syncSettings.lastSync
+          ? `Connected • Last synced: ${syncSettings.lastSync}`
+          : 'Connected • Ready to sync with Google Sheet';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300';
+        label.textContent = 'Sync Settings';
+        statusBox.textContent = 'Status: Offline / Local storage only';
+      }
+    }
+
+    async function pushToSheet(silent = false) {
+      if (!syncSettings.url) {
+        if (!silent) showToast('Paste your Google Apps Script URL first!');
+        return;
+      }
+      const dot = document.getElementById('syncDot');
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-marigold animate-pulse';
+      const payload = ACTIVITIES.map(a => {
+        const st = getItemState(a.id);
+        return {
+          id: a.id,
+          done: !!st.done,
+          date: st.date || '',
+          rating: st.rating || '',
+          notes: st.notes || ''
+        };
+      });
+
+      try {
+        const res = await fetch(syncSettings.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'syncAll', items: payload })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        syncSettings.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        saveSyncSettings();
+        if (!silent) showToast('☁️ Synced all 100 activities to Google Sheet!');
+      } catch (e) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-coral';
+        if (!silent) showToast('Sync failed — saved locally. Check your Script URL.');
+      }
+    }
+
+    async function pullFromSheet() {
+      if (!syncSettings.url) {
+        showToast('Paste your Google Apps Script URL first!');
+        return;
+      }
+      const dot = document.getElementById('syncDot');
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-marigold animate-pulse';
+      try {
+        const res = await fetch(`${syncSettings.url}?action=getAll`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && Array.isArray(data.items)) {
+          data.items.forEach(item => {
+            if (item.id >= 1 && item.id <= 100) {
+              progress[item.id] = {
+                done: !!item.done,
+                date: item.date || '',
+                rating: Number(item.rating) || 0,
+                notes: item.notes || ''
+              };
+            }
+          });
+          saveProgress(false);
+          updateDashboard();
+          renderBrowseGrid();
+          syncSettings.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          saveSyncSettings();
+          showToast('⬇️ Pulled latest progress from Google Sheet!');
+        } else {
+          throw new Error('Invalid response');
+        }
+      } catch (e) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-coral';
+        showToast('Could not pull from Sheet — check Script deployment.');
+      }
+    }
+
+    function getItemState(id) {
+      return progress[id] || { done: false, date: '', rating: 0, notes: '' };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 3. DASHBOARD & RANK CALCULATION
+    // =========================================================================
+    function getRankInfo(pts) {
+      if (pts >= 1400) return { name: 'Legend of the Gulf', emoji: '👑', next: 'Max rank achieved!' };
+      if (pts >= 900)  return { name: 'Suncoast Captain', emoji: '⛵', next: `${1400 - pts} pts to Legend of the Gulf` };
+      if (pts >= 500)  return { name: 'Gulf Coast Navigator', emoji: '🧭', next: `${900 - pts} pts to Suncoast Captain` };
+      if (pts >= 200)  return { name: 'Sandbar Explorer', emoji: '🦀', next: `${500 - pts} pts to Gulf Coast Navigator` };
+      return { name: 'Beachcomber Rookie', emoji: '🐚', next: `${200 - pts} pts to Sandbar Explorer` };
+    }
+
+    function updateDashboard() {
+      let completedCount = 0;
+      let earnedPoints = 0;
+      const deckDone = {};
+      const deckTotal = {};
+      const cityDone = {};
+      const cityTotal = {};
+
+      ACTIVITIES.forEach(a => {
+        const done = getItemState(a.id).done;
+        deckTotal[a.deck] = (deckTotal[a.deck] || 0) + 1;
+        cityTotal[a.city] = (cityTotal[a.city] || 0) + 1;
+        if (done) {
+          completedCount++;
+          earnedPoints += a.points;
+          deckDone[a.deck] = (deckDone[a.deck] || 0) + 1;
+          cityDone[a.city] = (cityDone[a.city] || 0) + 1;
+        }
+      });
+
+      const pct = Math.round((completedCount / ACTIVITIES.length) * 100);
+      document.getElementById('statCompleted').textContent = completedCount;
+      document.getElementById('statPercent').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('statPoints').textContent = earnedPoints.toLocaleString();
+      document.getElementById('statMaxPoints').textContent = `/ ${MAX_POINTS.toLocaleString()} pts`;
+
+      const rank = getRankInfo(earnedPoints);
+      document.getElementById('statRank').textContent = rank.name;
+      document.getElementById('rankEmoji').textContent = rank.emoji;
+      document.getElementById('statNextRank').textContent = rank.next;
+
+      // Render Deck Chips
+      const deckChips = document.getElementById('deckChips');
+      deckChips.innerHTML = `<span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Decks:</span>` +
+        Object.keys(DECK_META).map(deck => {
+          const m = DECK_META[deck];
+          const d = deckDone[deck] || 0;
+          const t = deckTotal[deck] || 0;
+          return `<button onclick="jumpToFilter('deck', '${deck.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-transparent hover:scale-105 transition ${m.bg} ${m.text}">
+            <span>${m.emoji}</span> ${deck}: ${d}/${t}
+          </button>`;
+        }).join('');
+
+      // Render City Chips
+      const cities = ['Naples', 'Bonita Springs', 'Fort Myers', 'Sanibel & Captiva'];
+      const cityChips = document.getElementById('cityChips');
+      cityChips.innerHTML = `<span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Cities:</span>` +
+        cities.map(city => {
+          const d = cityDone[city] || 0;
+          const t = cityTotal[city] || 0;
+          return `<button onclick="jumpToFilter('city', '${city.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sand/60 text-slate-700 hover:bg-sand transition">
+            📍 ${city}: ${d}/${t}
+          </button>`;
+        }).join('');
+
+      updatePoolCount();
+    }
+
+    function jumpToFilter(type, value) {
+      switchTab('browse');
+      if (type === 'deck') {
+        document.getElementById('filterDeck').value = value;
+      } else {
+        document.getElementById('filterCity').value = value;
+      }
+      renderBrowseGrid();
+    }
+
+    // =========================================================================
+    // 4. TABS
+    // =========================================================================
+    function switchTab(tab) {
+      const surpriseSec = document.getElementById('surpriseSection');
+      const browseSec = document.getElementById('browseSection');
+      const tabS = document.getElementById('tabSurprise');
+      const tabB = document.getElementById('tabBrowse');
+
+      if (tab === 'surprise') {
+        surpriseSec.classList.remove('hidden');
+        browseSec.classList.add('hidden');
+        tabS.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition shadow-sm bg-white text-gulf';
+        tabB.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+      } else {
+        surpriseSec.classList.add('hidden');
+        browseSec.classList.remove('hidden');
+        tabB.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition shadow-sm bg-white text-gulf';
+        tabS.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        renderBrowseGrid();
+      }
+    }
+
+    // =========================================================================
+    // 5. SURPRISE ME / REVEAL A CARD MODE
+    // =========================================================================
+    function getFilteredGamePool() {
+      const deck = document.getElementById('gameDeckSelect').value;
+      const city = document.getElementById('gameCitySelect').value;
+      const maxPrice = parseInt(document.getElementById('gamePriceSelect').value, 10);
+
+      return ACTIVITIES.filter(a => {
+        if (getItemState(a.id).done) return false;
+        if (deck !== 'All' && a.deck !== deck) return false;
+        if (city !== 'All' && a.city !== city) return false;
+        if (a.minCost > maxPrice) return false;
+        return true;
+      });
+    }
+
+    function updatePoolCount() {
+      const pool = getFilteredGamePool();
+      const el = document.getElementById('poolCountText');
+      if (el) {
+        el.textContent = pool.length > 0
+          ? `${pool.length} uncompleted ${pool.length === 1 ? 'activity matches' : 'activities match'} your filters`
+          : 'No uncompleted activities match these filters — try widening them!';
+      }
+    }
+
+    function revealActivity() {
+      const pool = getFilteredGamePool();
+      if (pool.length === 0) {
+        showToast('No uncompleted activities match those filters!');
+        return;
+      }
+
+      // Avoid repeating the exact same card if more than 1 option exists
+      let candidates = pool;
+      if (pool.length > 1 && currentRevealedId) {
+        candidates = pool.filter(a => a.id !== currentRevealedId);
+      }
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      currentRevealedId = chosen.id;
+
+      const meta = DECK_META[chosen.deck];
+      const flipInner = document.getElementById('flipCardInner');
+      const front = document.getElementById('cardFront');
+      const back = document.getElementById('cardBack');
+
+      // Render back content
+      back.style.borderColor = meta.color;
+      back.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold text-white" style="background-color: ${meta.color}">
+                #${chosen.id} • ${meta.emoji} ${chosen.deck}
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sand/70 text-slate-700">
+                📍 ${chosen.city}
+              </span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-marigold/20 text-gold shrink-0">
+              +${chosen.points} pts
+            </span>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-snug">${chosen.title}</h3>
+            <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">${chosen.desc}</p>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cream border border-sand text-sm font-bold text-slate-700">
+            💰 Price Range: <span class="text-gulf">${chosen.price}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-6 mt-6 border-t border-sand/60">
+          <button onclick="markRevealedDone(${chosen.id})" class="flex-1 min-w-[160px] py-3 px-4 rounded-xl bg-mangrove text-white font-extrabold text-sm hover:brightness-110 transition active:scale-95 shadow-sm">
+            ✅ Mark as Done (+${chosen.points} pts)
+          </button>
+          <button onclick="revealActivity()" class="py-3 px-4 rounded-xl bg-sand text-slate-800 font-bold text-sm hover:bg-marigold/40 transition active:scale-95">
+            🔄 Spin Again
+          </button>
+          <button onclick="closeRevealedCard()" class="py-3 px-4 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition">
+            Close
+          </button>
+        </div>
+      `;
+
+      // Animate flip
+      front.classList.add('hidden');
+      back.classList.remove('hidden');
+      flipInner.classList.remove('is-flipped');
+      // Force reflow so transition always plays cleanly
+      void flipInner.offsetWidth;
+      flipInner.classList.add('is-flipped');
+      // Keep back readable (since back has rotateY(180deg) and inner has rotateY(180deg), net is 0deg)
+    }
+
+    function closeRevealedCard() {
+      const flipInner = document.getElementById('flipCardInner');
+      const front = document.getElementById('cardFront');
+      const back = document.getElementById('cardBack');
+      flipInner.classList.remove('is-flipped');
+      back.classList.add('hidden');
+      front.classList.remove('hidden');
+      currentRevealedId = null;
+    }
+
+    function markRevealedDone(id) {
+      const st = getItemState(id);
+      const today = new Date().toISOString().split('T')[0];
+      progress[id] = { ...st, done: true, date: st.date || today };
+      saveProgress();
+      updateDashboard();
+      const act = ACTIVITIES.find(a => a.id === id);
+      showToast(`🎉 Awesome! #${id} completed (+${act.points} pts)`);
+      closeRevealedCard();
+    }
+
+    // =========================================================================
+    // 6. BROWSE & CHECKLIST VIEW
+    // =========================================================================
+    function renderBrowseGrid() {
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const deck = document.getElementById('filterDeck').value;
+      const city = document.getElementById('filterCity').value;
+      const status = document.getElementById('filterStatus').value;
+
+      const filtered = ACTIVITIES.filter(a => {
+        const done = getItemState(a.id).done;
+        if (deck !== 'All' && a.deck !== deck) return false;
+        if (city !== 'All' && a.city !== city) return false;
+        if (status === 'done' && !done) return false;
+        if (status === 'todo' && done) return false;
+        if (search) {
+          const hay = `${a.id} ${a.title} ${a.desc} ${a.city} ${a.deck} ${a.price}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('browseCount').textContent = `Showing ${filtered.length} of ${ACTIVITIES.length} activities`;
+      const grid = document.getElementById('activityGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-sand p-10 text-center text-slate-500">
+          <div class="text-4xl mb-2">🔍</div>
+          <p class="font-bold">No activities match your filters.</p>
+          <p class="text-sm mt-1">Try clearing your search box or changing the deck/city filter.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => {
+        const st = getItemState(a.id);
+        const meta = DECK_META[a.deck];
+        return `
+          <article onclick="openDetailModal(${a.id})" class="group bg-white rounded-2xl border ${st.done ? 'border-mangrove/40 bg-mangrove/[0.02]' : 'border-sand'} shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5" style="background-color: ${meta.color}"></div>
+            <div class="space-y-3 pt-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded-md ${meta.bg} ${meta.text}">#${a.id}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${meta.bg} ${meta.text}">${meta.emoji} ${a.deck}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sand/60 text-slate-700">${a.city}</span>
+                </div>
+                <button onclick="toggleDoneQuick(event, ${a.id})" aria-label="Toggle Done" class="shrink-0 w-7 h-7 rounded-full border-2 flex items-center justify-center transition ${st.done ? 'bg-mangrove border-mangrove text-white' : 'border-slate-300 hover:border-gulf text-transparent'}">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </button>
+              </div>
+
+              <div>
+                <h3 class="font-bold text-slate-800 group-hover:text-gulf transition leading-snug ${st.done ? 'line-through decoration-mangrove/60 text-slate-500' : ''}">${a.title}</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${a.desc}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-sand/60 text-xs font-bold">
+              <span class="text-slate-600">💰 ${a.price}</span>
+              <div class="flex items-center gap-2">
+                ${st.rating ? `<span class="text-marigold">${'★'.repeat(st.rating)}</span>` : ''}
+                <span class="text-tangerine font-extrabold">${a.points} pts</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleDoneQuick(event, id) {
+      event.stopPropagation();
+      const st = getItemState(id);
+      const newDone = !st.done;
+      const today = new Date().toISOString().split('T')[0];
+      progress[id] = { ...st, done: newDone, date: newDone ? (st.date || today) : st.date };
+      saveProgress();
+      updateDashboard();
+      renderBrowseGrid();
+      const act = ACTIVITIES.find(a => a.id === id);
+      showToast(newDone ? `✅ Completed #${id} (+${act.points} pts)` : `Marked #${id} as To Do`);
+    }
+
+    // =========================================================================
+    // 7. DETAIL MODAL
+    // =========================================================================
+    function openDetailModal(id) {
+      currentModalId = id;
+      const act = ACTIVITIES.find(a => a.id === id);
+      const st = getItemState(id);
+      const meta = DECK_META[act.deck];
+      currentModalRating = st.rating || 0;
+
+      document.getElementById('modalHeaderBar').style.backgroundColor = meta.color;
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white" style="background-color: ${meta.color}">#${act.id} • ${act.deck}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sand/70 text-slate-700">📍 ${act.city}</span>
+      `;
+      document.getElementById('modalTitle').textContent = act.title;
+      document.getElementById('modalDesc').textContent = act.desc;
+      document.getElementById('modalPrice').textContent = `💰 ${act.price}`;
+      document.getElementById('modalPoints').textContent = `+${act.points} Coastal Points`;
+      document.getElementById('modalDoneCheck').checked = !!st.done;
+      document.getElementById('modalDate').value = st.date || '';
+      document.getElementById('modalNotes').value = st.notes || '';
+      renderModalStars();
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderModalStars() {
+      const container = document.getElementById('modalStars');
+      container.innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" onclick="setModalRating(${n})" class="text-2xl transition hover:scale-110 ${n <= currentModalRating ? 'text-marigold' : 'text-slate-200'}">★</button>
+      `).join('');
+    }
+
+    function setModalRating(n) {
+      currentModalRating = n;
+      renderModalStars();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentModalId = null;
+    }
+
+    function saveModalDetails() {
+      if (!currentModalId) return;
+      const done = document.getElementById('modalDoneCheck').checked;
+      let date = document.getElementById('modalDate').value;
+      if (done && !date) {
+        date = new Date().toISOString().split('T')[0];
+      }
+      progress[currentModalId] = {
+        done,
+        date,
+        rating: currentModalRating,
+        notes: document.getElementById('modalNotes').value.trim()
+      };
+      saveProgress();
+      updateDashboard();
+      renderBrowseGrid();
+      closeDetailModal();
+      showToast('💾 Saved your coastal memory!');
+    }
+
+    // =========================================================================
+    // 8. EXPORT CSV & RESET PROGRESS
+    // =========================================================================
+    function exportToCsv() {
+      const headers = ['ID', 'Status', 'Deck', 'City', 'Activity Title', 'Price Range', 'Coastal Points', 'Completion Date', 'Rating', 'Memory Notes', 'Description'];
+      const esc = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+      const rows = ACTIVITIES.map(a => {
+        const st = getItemState(a.id);
+        return [
+          a.id,
+          st.done ? 'Done' : 'To Do',
+          a.deck,
+          a.city,
+          a.title,
+          a.price,
+          a.points,
+          st.date || '',
+          st.rating || '',
+          st.notes || '',
+          a.desc
+        ].map(esc).join(',');
+      });
+
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'suncoast_100_progress.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('📥 Exported suncoast_100_progress.csv');
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.getElementById('tabSurprise').addEventListener('click', () => switchTab('surprise'));
+    document.getElementById('tabBrowse').addEventListener('click', () => switchTab('browse'));
+    document.getElementById('revealBtn').addEventListener('click', revealActivity);
+
+    ['gameDeckSelect', 'gameCitySelect', 'gamePriceSelect'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updatePoolCount);
+    });
+
+    ['searchInput', 'filterDeck', 'filterCity', 'filterStatus'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderBrowseGrid);
+      document.getElementById(id).addEventListener('change', renderBrowseGrid);
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeDetailModal);
+    document.getElementById('saveModalBtn').addEventListener('click', saveModalDetails);
+    document.getElementById('detailModal').addEventListener('click', e => {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', exportToCsv);
+
+    // Sync Modal Event Listeners
+    const syncModal = document.getElementById('syncModal');
+    function closeSyncModal() {
+      syncModal.classList.add('hidden');
+      syncModal.classList.remove('flex');
+    }
+    document.getElementById('openSyncBtn').addEventListener('click', () => {
+      document.getElementById('appsScriptUrlInput').value = syncSettings.url || '';
+      document.getElementById('autoSyncToggle').checked = syncSettings.autoSync !== false;
+      updateSyncUI();
+      syncModal.classList.remove('hidden');
+      syncModal.classList.add('flex');
+    });
+    document.getElementById('closeSyncModalBtn').addEventListener('click', closeSyncModal);
+    syncModal.addEventListener('click', e => {
+      if (e.target.id === 'syncModal') closeSyncModal();
+    });
+    document.getElementById('saveSyncSettingsBtn').addEventListener('click', () => {
+      syncSettings.url = document.getElementById('appsScriptUrlInput').value.trim();
+      syncSettings.autoSync = document.getElementById('autoSyncToggle').checked;
+      saveSyncSettings();
+      showToast(syncSettings.url ? '☁️ Sync settings saved!' : 'Switched to offline local mode.');
+      closeSyncModal();
+    });
+    document.getElementById('clearSyncUrlBtn').addEventListener('click', () => {
+      syncSettings.url = '';
+      syncSettings.lastSync = '';
+      document.getElementById('appsScriptUrlInput').value = '';
+      saveSyncSettings();
+      showToast('Disconnected from Google Sheet.');
+    });
+    document.getElementById('pushSheetBtn').addEventListener('click', () => pushToSheet(false));
+    document.getElementById('pullSheetBtn').addEventListener('click', pullFromSheet);
+
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      progress = {};
+      saveProgress();
+      updateDashboard();
+      renderBrowseGrid();
+      closeRevealedCard();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('Progress cleared. Ready for a fresh quest!');
+    });
+
+    // Boot
+    updateSyncUI();
+    updateDashboard();
+    if (syncSettings.url && syncSettings.autoSync) {
+      pullFromSheet();
+    }
+  </script>
+</body>
+</html>
